@@ -1,8 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mini Khata</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1e40af;
+    --on-primary: #ffffff;
+    --ring: #1e40af;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --surface: #172032;
+      --text: #f8fafc;
+      --muted: #9aa8bd;
+      --border: rgba(255, 255, 255, .12);
+      --primary: #3b82f6;
+      --on-primary: #0b1220;
+      --ring: #60a5fa;
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, .12);
+      --danger-border: rgba(248, 113, 113, .38);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 16px 72px;
+  }
+
+  h1 {
+    font-size: 1.625rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .card h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 160ms ease-out;
+  }
+
+  input:focus {
+    border-color: var(--ring);
+  }
+
+  input:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: 100%;
+    padding: 0 18px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--on-primary);
+    background: var(--primary);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: filter 160ms ease-out, transform 160ms ease-out;
+  }
+
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(0.99); }
+
+  .message {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--danger-border);
+    border-radius: 10px;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 0.9375rem;
+  }
+
+  .message:empty { display: none; }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .list li:first-child { padding-top: 0; }
+  .list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .phone {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .amount {
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .empty {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
 <body>
+<div class="wrap">
+
   <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+
+  <p id="message" class="message" role="alert"></p>
+
+  <section class="card" aria-labelledby="customer-heading">
+    <h2 id="customer-heading">Add customer</h2>
+    <form id="customer-form" class="form-grid" novalidate>
+      <div class="field">
+        <label for="customer-name">Name</label>
+        <input id="customer-name" type="text" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="customer-phone">Phone number</label>
+        <input id="customer-phone" type="tel" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="customer-limit">Udhaar limit (Rs)</label>
+        <input id="customer-limit" type="number" inputmode="numeric" min="1" step="1">
+      </div>
+      <button class="btn" type="submit">Add customer</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="udhaar-heading">
+    <h2 id="udhaar-heading">Add udhaar</h2>
+    <form id="udhaar-form" class="form-grid" novalidate>
+      <div class="field">
+        <label for="udhaar-phone">Phone number</label>
+        <input id="udhaar-phone" type="tel" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="udhaar-amount">Amount (Rs)</label>
+        <input id="udhaar-amount" type="number" inputmode="numeric" min="1" step="1">
+      </div>
+      <div class="field">
+        <label for="udhaar-date">Date</label>
+        <input id="udhaar-date" type="date">
+      </div>
+      <button class="btn" type="submit">Add udhaar</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="payment-heading">
+    <h2 id="payment-heading">Receive payment</h2>
+    <form id="payment-form" class="form-grid" novalidate>
+      <div class="field">
+        <label for="payment-phone">Phone number</label>
+        <input id="payment-phone" type="tel" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="payment-amount">Amount (Rs)</label>
+        <input id="payment-amount" type="number" inputmode="numeric" min="1" step="1">
+      </div>
+      <div class="field">
+        <label for="payment-date">Date</label>
+        <input id="payment-date" type="date">
+      </div>
+      <button class="btn" type="submit">Add payment</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="list-heading">
+    <h2 id="list-heading">Customers</h2>
+    <p id="empty-state" class="empty">No customers yet.</p>
+    <ul id="customer-list" class="list"></ul>
+  </section>
+
+</div>
+
+<script src="logic.js"></script>
+<script src="ui.js"></script>
 </body>
 </html>
