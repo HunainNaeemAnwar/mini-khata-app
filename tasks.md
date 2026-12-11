@@ -72,3 +72,46 @@ Depends on: Task 7
 - [x] Check: T1–T8 untouched and still green
 - [x] Check: every new test green in `tests.html`
 - [x] Check: no `console.log`, no dead code, nothing outside `spec.md`
+
+## Task 9 (F7, F8, R8, E18–E24, D6–D9) — documentation update
+Depends on: Task 8
+- [x] `spec.md`: F7, F8, R8, E18–E24, D6–D9, D4 marked as resolved, Change log Version 3
+- [x] `plan.md`: new functions `getHistory` and `inBalanceRange`, filter and history UI
+      behaviour, test plan `T20`–`T23`
+- [x] `tasks.md`: Task 9–12 added in dependency order
+- [x] Check: R1–R7 unchanged; nothing added outside the client's request
+
+## Task 10 (F7, R8, E18, E19, E21) — logic.js history and filter
+Depends on: Task 9
+- [ ] `getHistory(phone)`: deep copy of that customer's entries, add order, `{ type, amount, date }` only
+- [ ] `getHistory` unknown phone → `[]`, no throw (E19)
+- [ ] `getHistory` customer with no entries → `[]` (E18)
+- [ ] Changing the returned array or an entry does not change `getData()` or `getBalance()`
+- [ ] `inBalanceRange(balance, range)`: `"all"`, `"under1000"` (< 1000), `"1000to2000"`
+      (1000–2000 included), `"above2000"` (> 2000) (R8, E21)
+- [ ] Unknown range key → `false`, no throw
+- [ ] Append `T20`–`T23` at the bottom of `tests.js`; `T1`–`T19` untouched
+- [ ] Check: `tests.html` → T1–T23 all green
+- [ ] Check: `logic.js` has no `document`, no `localStorage`, no `console.log`
+
+## Task 11 (F7, F8, R6, R7, E20, E22–E24, D8, D9) — index.html + ui.js
+Depends on: Task 10
+- [ ] `index.html`: balance filter `<select>` with label and four options above the customer list
+- [ ] `index.html`: each customer row is a `<details>`/`<summary>` with a history list inside
+- [ ] `ui.js`: rebuild the list with `inBalanceRange(khata.getBalance(phone), selectedRange)`
+- [ ] `ui.js`: history lines show "Udhaar"/"Payment", "Rs X", date as stored, "No date" when empty (E23)
+- [ ] `ui.js`: empty history shows "No entries yet." (E18)
+- [ ] `ui.js`: keep expanded histories open across re-renders (set of phones)
+- [ ] `ui.js`: empty state switches between "No customers yet." and "No customers in this range." (E20)
+- [ ] `ui.js`: filter changes only re-render; the filter is never saved and resets to All on reload (E22, D9)
+- [ ] Check: manual list in Task 12 passes
+
+## Task 12 — manual browser checks for F7/F8
+Depends on: Task 11
+- [ ] Open a customer's history: entries appear oldest first, correct type, amount and date (D8)
+- [ ] Balances 999, 1000, 2000, 2001 land in the right filter bucket (E21)
+- [ ] A filter with no matches shows "No customers in this range." (E20)
+- [ ] Filter active + add udhaar → data saved and the filter stays applied (E22)
+- [ ] Reload → data still there (R7), filter back to All (D9), history closed
+- [ ] Unknown phone in the udhaar form still shows the E12 message and pre-fills the customer phone
+- [ ] Check: no `console.log`, no dead code, no rule changed silently
